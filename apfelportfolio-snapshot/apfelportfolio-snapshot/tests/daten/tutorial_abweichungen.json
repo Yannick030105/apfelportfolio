@@ -1,12 +1,61 @@
 {
- "hinweis": "Vom Projektteam genehmigte Textänderungen gegenüber dem Original (tests/daten/tutorial_schritte.json bleibt der unveränderte Abzug). Wird von tools/texte_exportieren.py beim Schreiben von tutorial.md und von tests/tutorial.test.ts angewendet; siehe MIGRATION_NOTES.",
+ "hinweis": "Vom Projektteam genehmigte Textänderungen gegenüber dem Original (je Eintrag über den Originaltitel zugeordnet; tests/daten/tutorial_schritte.json bleibt der unveränderte Abzug). Wird von tools/texte_exportieren.py beim Schreiben von tutorial.md und von tests/tutorial.test.ts angewendet; siehe MIGRATION_NOTES.",
  "aenderungen": [
+  {
+   "titel": "Das Schulessen – dein fester Abnehmer",
+   "feld": "erklaerung",
+   "alt": "Das Schulessen kauft dir jeden Tag automatisch eine feste Menge Äpfel zu einem festen Preis ab. Diese Einnahme ist planbar und wiederholt sich jeden Tag.",
+   "neu": "Die Schule kauft dir jeden Tag automatisch eine feste Menge Äpfel zu einem festen Preis ab. Diese Einnahme ist planbar und wiederholt sich jeden Tag.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Tutorial)."
+  },
+  {
+   "titel": "Die Bäckerei – schwankender Bedarf",
+   "feld": "titel",
+   "alt": "Die Bäckerei – schwankender Bedarf",
+   "neu": "Die Bäckerei – sich verändernder Bedarf",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Tutorial)."
+  },
   {
    "titel": "Der Importeur – Zukauf mit Limit",
    "feld": "erklaerung",
    "alt": "Reicht dein Bestand nicht aus, kannst du beim Importeur zukaufen. Das geht aber nur von Montag bis Mittwoch, und es gibt eine Obergrenze für die gesamte Woche. Der Preis schwankt täglich.",
    "neu": "Reicht dein Bestand nicht aus, kannst du beim Importeur zukaufen. Das geht aber nur von Montag bis Mittwoch, und es gibt eine tägliche Obergrenze. Der Preis schwankt täglich.",
    "grund": "Das Importeur-Limit gilt pro Tag (so rechnet auch das Original); der alte Text sprach fälschlich von einer Wochengrenze."
+  },
+  {
+   "titel": "Der Importeur – Zukauf mit Limit",
+   "feld": "beispiel",
+   "alt": "Beispiel: Am Donnerstag ist der Importeur nicht mehr verfügbar – plane deinen Zukauf rechtzeitig.",
+   "neu": "Beispiel: Ab Donnerstag ist der Importeur nicht mehr verfügbar – plane deinen Zukauf rechtzeitig.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Tutorial)."
+  },
+  {
+   "titel": "Der Wochenmarkt – flexibler Zukauf",
+   "feld": "erklaerung",
+   "alt": "Der Wochenmarkt ist jeden Tag geöffnet, hat aber eine tägliche Obergrenze. Auch hier schwankt der Preis von Tag zu Tag – manchmal günstig, manchmal teuer.",
+   "neu": "Der Wochenmarkt ist jeden Tag geöffnet, hat aber eine tägliche Obergrenze. Auch hier schwankt der Preis von Tag zu Tag – manchmal günstig, manchmal teuer. Am Freitag wird eine Fehlmenge automatisch am Wochenmarkt ausgeglichen.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Tutorial)."
+  },
+  {
+   "titel": "Die Mosterei – dein Ventil am Freitag",
+   "feld": "erklaerung",
+   "alt": "Am Freitag gleicht das Spiel automatisch aus: Ein übrig gebliebener Bestand wird an die Mosterei verkauft, eine Fehlmenge wird automatisch am Wochenmarkt zugekauft. Das musst du nicht mehr manuell einstellen.",
+   "neu": "Am Freitag gleicht das Spiel automatisch aus: Ein übrig gebliebener Bestand wird an die Mosterei verkauft, eine Fehlmenge wird automatisch am Wochenmarkt zugekauft. Das musst du nicht mehr manuell einstellen. Der Preis der Mosterei ist dabei flexibel und steht vorher nicht fest. Sinn des Spiels ist es, das Risiko dieser Unsicherheit zu minimieren, um möglichst viel Gewinn zu erwirtschaften.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Tutorial)."
+  },
+  {
+   "titel": "Der Bilanzkreis – Angebot und Bedarf im Gleichgewicht",
+   "feld": "titel",
+   "alt": "Der Bilanzkreis – Angebot und Bedarf im Gleichgewicht",
+   "neu": "Das Portfolio – Angebot und Bedarf im Gleichgewicht",
+   "grund": "Begriff „Bilanzkreis“ durch „Portfolio“ ersetzt (docs/dev_notes.md, Tutorial Schritt 8; passend zum Wiki, wo der Bilanzkreis im Kapitel Portfolio aufgeht)."
+  },
+  {
+   "titel": "Der Bilanzkreis – Angebot und Bedarf im Gleichgewicht",
+   "feld": "erklaerung",
+   "alt": "Jeden Tag wird geprüft, ob du mehr Äpfel hast als gebraucht (Überschuss, „Long“) oder weniger als gebraucht (Fehlmenge, „Short“). Diese Differenz nennt man Bilanzkreissaldo.",
+   "neu": "Jeden Tag wird geprüft, ob du mehr Äpfel hast als gebraucht (Überschuss, „Long“) oder weniger als gebraucht (Fehlmenge, „Short“). Diese Differenz nennt man Portfoliosaldo.",
+   "grund": "Folgeänderung zu Schritt 8: „Bilanzkreissaldo“ heißt jetzt „Portfoliosaldo“ (wie im Wiki)."
   }
  ]
 }

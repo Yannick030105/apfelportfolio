@@ -11,17 +11,21 @@
  *     Web-Version hat keine Seitenleiste). Startwert erstes Kapitel; die Wahl
  *     bleibt, solange die Seite offen ist, und ist nach einem Seitenwechsel
  *     wieder beim ersten Kapitel (Widget-Zustand ohne key).
+ *
+ * Geaendert (Entscheidung des Projektteams, MIGRATION_NOTES Abweichung 40):
+ * Kapitel koennen mehrere Diagramme haben (Portfolio: Beschaffung und Absatz
+ * nebeneinander, darunter der Saldo); das Kapitel "Bilanzkreis" entfaellt.
  */
 import { useMemo, useState } from "preact/hooks";
 import { WIKI } from "../../content/wiki";
-import { wiki_diagramm } from "../charts/wiki";
+import { wiki_diagramme } from "../charts/wiki";
 import { VegaDiagramm } from "../components/VegaDiagramm";
 
 export function Wiki() {
   const optionen = WIKI.reihenfolge;
   const [kapitel_key, setKapitel] = useState<string>(optionen[0] as string);
   const kapitel = WIKI.kapitel[kapitel_key];
-  const diagramm = useMemo(() => wiki_diagramm(kapitel_key), [kapitel_key]);
+  const diagramme = useMemo(() => wiki_diagramme(kapitel_key), [kapitel_key]);
   if (kapitel === undefined) return null;
 
   return (
@@ -58,9 +62,13 @@ export function Wiki() {
           </div>
           <p class="chapter-intro">{kapitel.intro}</p>
 
-          {diagramm !== null ? (
-            <div class="wiki-diagramm">
-              <VegaDiagramm key={kapitel_key} spec={diagramm} beschreibung={`Beispieldiagramm zum Kapitel ${kapitel.titel}`} />
+          {diagramme.length > 0 ? (
+            <div class="wiki-diagramme">
+              {diagramme.map((spec, i) => (
+                <div class="wiki-diagramm" key={`${kapitel_key}-${i}`}>
+                  <VegaDiagramm spec={spec} beschreibung={`Beispieldiagramm ${i + 1} zum Kapitel ${kapitel.titel}`} />
+                </div>
+              ))}
             </div>
           ) : null}
 

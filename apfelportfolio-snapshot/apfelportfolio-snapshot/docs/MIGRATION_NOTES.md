@@ -655,6 +655,30 @@ Bis Phase 6 kein abweichendes Spielverhalten; seit 3m die vom Projektteam entsch
       er ausgewählt ist. Wie im Original kennt das Spiel ihn erst nach der ersten gespeicherten
       Woche dauerhaft.
     - Ohne Händler im Spielordner erscheint ein Hinweis statt einer leeren Fläche.
+39. **Tutorial-Texte überarbeitet (Rückmeldung des Projektteams, `docs/dev_notes.md`):** Alle
+    Texte der Schrittkarte mittig (auch Beispielkasten und Browser-Hinweis). Schritt 3 „Die Schule
+    kauft …“; Schritt 4 Titel „… – sich verändernder Bedarf“; Schritt 5 Beispiel „Ab Donnerstag
+    …“; Schritt 6 ergänzt „Am Freitag wird eine Fehlmenge automatisch am Wochenmarkt
+    ausgeglichen.“; Schritt 7 ergänzt, dass der Mosterei-Preis flexibel ist (im Spiel 0,8 ×
+    Wochenmarktpreis) und Sinn des Spiels ist, das Risiko dieser Unsicherheit zu minimieren;
+    Schritt 8 „Das Portfolio – …“ und „Portfoliosaldo“ statt „Bilanzkreissaldo“. Alle Änderungen
+    mit Originaltext in `tests/daten/tutorial_abweichungen.json`; Einträge werden jetzt über den
+    Originaltitel zugeordnet, damit in Schritt 8 Titel und Text geändert werden können
+    (`tests/tutorial.test.ts`, `tools/texte_exportieren.py`). Spiellogik unverändert.
+40. **Wiki überarbeitet, Kapitel „Bilanzkreis“ aufgelöst (Rückmeldung des Projektteams,
+    `docs/dev_notes.md`):** Neue Energiebeispiele bei Fehlmenge, Überschuss und Diversifikation;
+    „Beschaffung“ = kaufen *oder verkaufen*; Kapitel Portfolio neu formuliert (Intro, Definition
+    „Die Gesamtheit aller Beschaffungs- und Absatzentscheidungen in einer definierten Zeit nach
+    definierter Strategie.“, Obst- und Energiebeispiel). „Bilanzkreissaldo“ wird als
+    „Portfoliosaldo“ und „Freitags-Ausgleich“ unverändert ins Kapitel Portfolio verschoben; der
+    Begriff „Bilanzkreis“ und das Kapitel entfallen (der Bilanzkreis wird beim Portfoliosaldo
+    als Begriff der Energiewirtschaft erwähnt). Jetzt 5 Kapitel, 19 Begriffe. Diagramme im
+    Kapitel Portfolio: Ring „Beschaffung“ (wie bisher, Legende jetzt unten), neuer Ring „Absatz“
+    (Schulessen 60 %, Bäckerei 30 %, Mosterei 10 % – reine Beispielwerte), darunter die
+    Saldo-Balken (Achse „Portfoliosaldo (Stück)“). Alle Änderungen mit Originalinhalt in
+    `tests/daten/wiki_abweichungen.json`; `tests/wiki.test.ts` und `tools/texte_exportieren.py`
+    wenden sie der Reihe nach auf den unveränderten Abzug `tests/daten/wiki_kapitel.json` an.
+    Nicht geändert: `translations.ts` („Bilanzkreisabweichung“, „Level 4 - Bilanzkreis“).
 
 ---
 

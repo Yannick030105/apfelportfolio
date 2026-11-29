@@ -438,6 +438,7 @@ body {
 
 /* ---------- Tutorial (4_tutorial.py, layout="centered", max. 720 px) ---------- */
 .seite-tutorial { max-width: min(100%, 72rem); margin: 0 auto; }
+.seite-tutorial .st-meldung { text-align: center; }
 .tut-hero { text-align: center; margin-bottom: 1.2rem; }
 .tut-hero-icon { font-size: 2rem; margin: 0; }
 .tut-hero h1 { font-family: var(--schrift-titel); font-weight: 800; font-size: 2rem; color: var(--braun); margin: 0.15rem 0 0.05rem 0; }
@@ -451,7 +452,7 @@ body {
 .step-label { font-family: var(--schrift-text); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--rost); margin: 0 0 0.3rem; }
 .step-title { font-family: var(--schrift-titel); font-weight: 800; font-size: 1.9rem; color: var(--tinte); margin: 0 0 0.9rem 0; }
 .step-text { font-family: var(--schrift-text); font-size: 1rem; color: #4a3b2c; line-height: 1.6; margin: 0 auto 1.3rem auto; max-width: 46rem; font-size: 1.15rem; }
-.step-example { display: inline-block; text-align: left; background: #fcebd9; border: 1px solid var(--gold); border-radius: 12px; padding: 0.7rem 1rem; font-family: var(--schrift-text); font-size: 0.86rem; color: var(--braun); max-width: 46rem; font-size: 0.95rem; }
+.step-example { display: inline-block; text-align: center; background: #fcebd9; border: 1px solid var(--gold); border-radius: 12px; padding: 0.7rem 1rem; font-family: var(--schrift-text); font-size: 0.86rem; color: var(--braun); max-width: 46rem; font-size: 0.95rem; }
 .tut-knopf { font: inherit; font-family: var(--schrift-titel); font-weight: 700; border-radius: 14px; border: none; width: 100%; min-height: 2.6rem; cursor: pointer; background: #fff; color: #31333f; box-shadow: 0 0 0 1px rgba(49, 51, 63, 0.2) inset; }
 .tut-knopf:disabled { opacity: 0.5; cursor: not-allowed; }
 .tut-knopf.gold { background: linear-gradient(180deg, #e8a33d 0%, #c97b1f 100%); color: #3a1f00; box-shadow: 0 6px 0 #a6611a, 0 10px 18px rgba(166, 97, 26, 0.30); font-size: 1.05rem; }
@@ -474,7 +475,9 @@ body {
 .chapter-icon { width: 54px; height: 54px; border-radius: 14px; background: #fcebd9; border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.7rem; flex-shrink: 0; }
 .chapter-title { font-family: var(--schrift-titel); font-weight: 800; font-size: 1.6rem; color: var(--tinte); margin: 0; }
 .chapter-intro { font-family: var(--schrift-text); color: #8a7a68; margin: 0.1rem 0 1.1rem 68px; font-size: 0.92rem; }
-.wiki-diagramm { margin-bottom: 1.1rem; }
+.wiki-diagramme { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.1rem; }
+.wiki-diagramme > .wiki-diagramm:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 700px) { .wiki-diagramme { grid-template-columns: minmax(0, 1fr); } }
 .term-card { background: linear-gradient(160deg, #ffffff 0%, #fdf2e3 100%); border: 2px solid var(--grau-rand); border-radius: 18px; padding: 1.1rem 1.3rem 1.2rem 1.3rem; margin-bottom: 1.1rem; box-shadow: 0 4px 10px rgba(107, 54, 16, 0.06); }
 .term-name { font-family: var(--schrift-titel); font-weight: 700; font-size: 1.15rem; color: var(--braun); margin: 0 0 0.25rem 0; }
 .term-def { font-family: var(--schrift-text); color: var(--tinte); font-size: 0.94rem; margin: 0 0 0.8rem; }

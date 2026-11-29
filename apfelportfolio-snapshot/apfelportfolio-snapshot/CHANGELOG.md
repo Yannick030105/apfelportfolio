@@ -16,6 +16,10 @@
 - Startseite neu gestaltet: Händler-Karten sind selbst klickbar (Doppelklick startet sofort),
   „Weiter spielen“ entfällt; neues Panel „Neuen Händler gründen“ mit Namensprüfung beim
   Tippen, Avatar-Vorschau und Schrittanzeige; Start-Bereich mit dem ausgewählten Händler.
+- Tutorial: Texte mittig, Formulierungen in den Schritten 3–8 überarbeitet (u. a. „Das Portfolio“
+  statt „Der Bilanzkreis“, flexibler Mosterei-Preis, Freitags-Ausgleich am Wochenmarkt).
+- Wiki: Kapitel „Bilanzkreis“ im Kapitel „Portfolio“ aufgegangen (Portfoliosaldo, Freitags-Ausgleich),
+  Portfolio neu formuliert, neue Energiebeispiele; zusätzliches Diagramm „Absatz“.
 
 ### Hinzugefügt
 - Phase 0: Referenzdaten aus dem Python-Spiel (`tests/referenz/`) und Generator

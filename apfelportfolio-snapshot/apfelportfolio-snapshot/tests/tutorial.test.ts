@@ -13,9 +13,11 @@ type Feld = "icon" | "titel" | "erklaerung" | "beispiel";
 function sollMitAbweichungen(): TutorialSchritt[] {
   const schritte = soll.map((s) => ({ ...s }));
   for (const a of abweichungen.aenderungen) {
-    const treffer = schritte.filter((s) => s.titel === a.titel);
+    // Zuordnung ueber den Originaltitel, damit Titel und Text eines Schritts
+    // beide geaendert werden koennen.
+    const treffer = soll.flatMap((s, i) => (s.titel === a.titel ? [i] : []));
     expect(treffer.length, a.titel).toBe(1);
-    const schritt = treffer[0]!;
+    const schritt = schritte[treffer[0]!]!;
     expect(schritt[a.feld as Feld], `${a.titel}: Originaltext`).toBe(a.alt);
     schritt[a.feld as Feld] = a.neu;
   }
