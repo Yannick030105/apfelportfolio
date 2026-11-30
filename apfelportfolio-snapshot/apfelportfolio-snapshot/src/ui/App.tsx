@@ -5,11 +5,13 @@
  * "Hilfe", Seitentitel und -symbole wie dort) und set_page_config der Seiten.
  * Statt der Streamlit-Seitenleiste: Reiter oben, gruppiert wie im Original.
  * Level 1 und Level 2 sind zwei Reiter, die dieselbe Spielseite zeigen.
+ * Rechts in der Kopfzeile: Speicherort und Spielerprofil (neu, Abweichung 44).
  */
 import { useEffect, useState } from "preact/hooks";
 import type { LevelId } from "../levels/registry";
 import type { Spielzustand } from "../state/spielzustand";
 import { SpeicherLeiste } from "./components/SpeicherLeiste";
+import { Spielerprofil } from "./components/Spielerprofil";
 import { Dashboard } from "./pages/Dashboard";
 import { Home } from "./pages/Home";
 import { Ranking } from "./pages/Ranking";
@@ -117,7 +119,10 @@ export function App({ zustand }: { zustand: Spielzustand }) {
               </div>
             ))}
           </nav>
-          <SpeicherLeiste verbindung={verbindung} neu_zeichnen={neu_zeichnen} />
+          <div class="app-kopf-rechts">
+            <SpeicherLeiste verbindung={verbindung} neu_zeichnen={neu_zeichnen} />
+            <Spielerprofil />
+          </div>
         </div>
       </header>
       <main class="seite">

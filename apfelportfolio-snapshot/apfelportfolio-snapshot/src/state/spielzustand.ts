@@ -77,6 +77,9 @@ export class Spielzustand {
   /** st.session_state.tutorial_schritt (bleibt bei Seitenwechseln erhalten) */
   tutorial_schritt = 0;
 
+  /** Auf der Startseite gewaehltes Level fuer "Spiel starten" (neu, Abweichung 42) */
+  start_level: LevelId = "level1";
+
   speicher: Speicher | null = null;
   speicher_status: SpeicherStatus = { art: "keiner" };
   /** letzte Fehlermeldung beim Speichern (Spiel laeuft weiter, naechster Versuch beim naechsten Tag) */
@@ -166,6 +169,11 @@ export class Spielzustand {
     }
     this.melde();
     return gespeichert;
+  }
+
+  setze_start_level(level: LevelId): void {
+    this.start_level = level;
+    this.melde();
   }
 
   setze_tutorial_schritt(schritt: number): void {

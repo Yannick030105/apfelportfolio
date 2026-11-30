@@ -41,6 +41,14 @@ export class WidgetZustand {
     this.werte.set(id, wert);
   }
 
+  /**
+   * Setzt alle Widgets auf ihren Startwert zurueck (neu, Abweichung 43: Regler
+   * springen nach "Handel abschliessen" und "Neue Woche starten" auf 0).
+   */
+  alle_zuruecksetzen(): void {
+    this.werte.clear();
+  }
+
   /** Verwirft den Zustand aller Widgets, die in diesem Durchlauf nicht angezeigt wurden. */
   beendeDurchlauf(): void {
     for (const id of [...this.werte.keys()]) {

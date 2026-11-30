@@ -523,3 +523,122 @@ body {
 .rw-knopf { font: inherit; font-family: var(--schrift-titel); font-weight: 700; border-radius: 14px; width: 100%; min-height: 2.6rem; cursor: pointer; background: #fff; color: #31333f; border: 1px solid rgba(49, 51, 63, 0.2); }
 .rw-knopf.primaer { font-size: 1.05rem; border: none; padding: 0.75rem 1rem; background: linear-gradient(180deg, #e8a33d 0%, #c97b1f 100%); color: #3a1f00; box-shadow: 0 6px 0 #a6611a, 0 10px 18px rgba(166, 97, 26, 0.30); }
 .rw-knopf:focus-visible { outline: 3px solid var(--rot); outline-offset: 2px; }
+
+/* ===== Ueberarbeitung nach dev_notes (Abweichungen 42-47) ===== */
+
+/* Kopfzeile: Speicherort + Spielerprofil */
+.app-kopf-rechts { display: flex; align-items: center; gap: 0.6rem 1rem; flex-wrap: wrap; margin-left: auto; }
+.profil { position: relative; }
+.profil-chip { display: inline-flex; align-items: center; gap: 0.5rem; font: inherit; cursor: pointer; background: #fff; border: 1px solid #e3cfae; border-radius: 999px; padding: 0.2rem 0.75rem 0.2rem 0.25rem; margin: 0.25rem 0 0.35rem; color: var(--tinte); }
+.profil-chip:hover, .profil-chip.offen { border-color: var(--gold); box-shadow: 0 2px 8px rgba(107, 54, 16, 0.12); }
+.profil-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.profil-chip .haendler-avatar { width: 2rem; height: 2rem; font-size: 1rem; border-width: 2px; }
+.profil-chip.leer { padding-left: 0.6rem; color: #8a7a68; }
+.profil-chip-avatar { font-size: 1.1rem; }
+.profil-chip-name { font-weight: 700; font-size: 0.9rem; max-width: 12rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profil-chip-pfeil { color: #8a7a68; font-size: 0.8rem; }
+.profil-kachel { position: absolute; right: 0; top: calc(100% + 0.2rem); z-index: 30; width: min(22rem, calc(100vw - 2rem)); background: linear-gradient(160deg, #ffffff 0%, #fdf2e3 100%); border: 2px solid var(--gold); border-radius: 18px; box-shadow: 0 14px 30px rgba(107, 54, 16, 0.2); padding: 1rem 1.1rem; }
+.profil-kachel-kopf { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+.profil-kachel-kopf .haendler-avatar.gross { width: 3.4rem; height: 3.4rem; font-size: 1.6rem; }
+.profil-kachel-name { font-family: var(--schrift-titel); font-weight: 800; font-size: 1.25rem; color: var(--tinte); margin: 0 0 0.2rem; overflow-wrap: anywhere; }
+.profil-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.8rem; }
+.profil-kpis > div { background: var(--tinte); color: #fcf6ee; border-radius: 12px; padding: 0.45rem 0.6rem; text-align: center; }
+.profil-kpis .num { display: block; font-family: var(--schrift-zahl); font-weight: 700; color: var(--gold); font-size: 1rem; }
+.profil-kpis .cap { font-size: 0.7rem; }
+.profil-abschnitt { font-family: var(--schrift-titel); font-weight: 700; color: var(--braun); margin: 0 0 0.4rem; }
+.profil-badges { list-style: none; margin: 0 0 0.8rem; padding: 0; display: grid; gap: 0.35rem; }
+.profil-badges li { display: flex; align-items: center; gap: 0.55rem; border-radius: 10px; padding: 0.3rem 0.5rem; font-size: 0.82rem; }
+.profil-badges li.an { background: #fff3dc; border: 1px solid var(--gold); }
+.profil-badges li.aus { background: #f1eee8; border: 1px solid #e0d8cb; opacity: 0.6; filter: grayscale(1); }
+.profil-badges .icon { font-size: 1.2rem; }
+.profil-badges b { display: block; color: var(--tinte); }
+.profil-badges small { color: #6f6253; }
+.profil-leer { font-size: 0.85rem; color: #8a7a68; }
+.profil-aktionen { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+/* Startseite: Level-Auswahl */
+.start-level .st-auswahl { margin: 0.2rem 0 0.8rem; }
+.start-level select { font-weight: 700; color: var(--tinte); }
+
+/* Spielseite */
+.spiel-knoepfe { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.raster-ereignis { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) { .raster-ereignis { grid-template-columns: minmax(0, 1fr); } }
+.partner-kopf, .partner-haupt { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.35fr) auto 3.2rem; gap: 0.5rem; align-items: center; }
+.partner-kopf { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.4px; color: #8a7a68; font-weight: 700; padding: 0 0.1rem 0.3rem; border-bottom: 1px solid #ead8bd; }
+.partner-kopf span:nth-child(3), .partner-kopf span:nth-child(4) { text-align: right; }
+.partner-zeile { border-bottom: 1px dashed #ead8bd; padding: 0.45rem 0.1rem; }
+.partner-zeile:last-of-type { border-bottom: none; }
+.partner-zeile.gesperrt .partner-name, .partner-zeile.gesperrt .partner-preis { opacity: 0.55; }
+.partner-name { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 0.85rem; color: var(--tinte); min-width: 0; }
+.partner-menge { font-size: 0.78rem; color: #5c4c3c; }
+.partner-preis { font-family: var(--schrift-zahl); font-weight: 800; font-size: 0.95rem; text-align: right; white-space: nowrap; }
+.partner-fix { font-size: 0.72rem; font-weight: 700; color: #8a7a68; text-align: right; }
+.partner-trend { font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.15rem; background: #fff; border: 1px solid #e3cfae; border-radius: 8px; padding: 0.15rem 0.35rem; }
+.partner-trend:hover, .partner-zeile.offen .partner-trend { border-color: var(--gold); background: #fff6e0; }
+.partner-trend:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+.partner-trend-pfeil { font-size: 0.7rem; color: #8a7a68; }
+.preis-detail { margin: 0.5rem 0 0.2rem; background: #fffaf2; border: 1px solid #ead8bd; border-radius: 12px; padding: 0.6rem 0.75rem; font-size: 0.8rem; color: #4a3b2c; }
+.preis-detail-titel { font-weight: 700; color: var(--braun); margin: 0.1rem 0 0.35rem; font-size: 0.78rem; }
+.preis-stufen { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 0.5rem; }
+.preis-stufe { font-family: var(--schrift-zahl); font-size: 0.75rem; padding: 0.15rem 0.4rem; border-radius: 6px; background: #f1eee8; color: #6f6253; }
+.preis-stufe.heute { background: var(--tinte); color: var(--gold); font-weight: 800; }
+.preis-lage { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: #8a7a68; margin-bottom: 0.5rem; }
+.preis-lage-balken { position: relative; flex: 1; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--gruen), #e8c33d, var(--rot)); }
+.preis-lage-punkt { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--tinte); transform: translate(-50%, -50%); }
+.preis-detail-ereignis { margin: 0 0 0.5rem; color: var(--braun); font-weight: 700; }
+.preis-verlauf { display: flex; flex-wrap: wrap; gap: 0.3rem 0.7rem; margin-bottom: 0.5rem; }
+.preis-verlauf b { font-family: var(--schrift-zahl); }
+.preis-verlauf .heute { color: var(--braun); }
+.preis-detail-info { margin: 0; font-size: 0.74rem; color: #6f6253; line-height: 1.45; }
+.tour-block { display: block; }
+
+/* Wochenuebersicht */
+button.day-card { display: block; width: 100%; text-align: left; font: inherit; cursor: pointer; position: relative; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+button.day-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(107, 54, 16, 0.12); }
+button.day-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.day-card.gewaehlt { box-shadow: 0 0 0 3px var(--gold); }
+.day-card-abschnitt { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.4px; color: #8a7a68; font-weight: 700; margin: 0.4rem 0 0.1rem; }
+.day-card-posten { display: flex; justify-content: space-between; gap: 0.4rem; font-size: 0.74rem; color: #4a3b2c; }
+.day-card-posten b { font-family: var(--schrift-zahl); font-weight: 700; white-space: nowrap; }
+.day-card-leer { font-size: 0.72rem; color: #8a7a68; margin: 0; font-style: italic; }
+.day-card-mehr { display: block; text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--braun); margin-top: 0.45rem; }
+.day-card-fussnote { font-size: 0.72rem; color: #8a7a68; margin: 0 0 0.6rem; }
+.tagesabrechnung { background: linear-gradient(160deg, #ffffff 0%, #fdf2e3 100%); border: 2px solid var(--gold); border-radius: 18px; padding: 1rem 1.2rem; margin: 0.3rem 0 1.2rem; box-shadow: 0 6px 16px rgba(107, 54, 16, 0.1); }
+.tagesabrechnung-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 1rem; margin-bottom: 0.6rem; }
+.tagesabrechnung-titel { font-family: var(--schrift-titel); font-weight: 800; font-size: 1.1rem; color: var(--tinte); margin: 0; }
+.tagesabrechnung-raster { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 900px) { .tagesabrechnung-raster { grid-template-columns: minmax(0, 1fr); } }
+.tabelle-scroll { overflow-x: auto; min-width: 0; }
+.tagesabrechnung-tabelle { width: 100%; }
+.tagesabrechnung-tabelle .zahl { text-align: right; font-family: var(--schrift-zahl); white-space: nowrap; }
+.tagesabrechnung-tabelle tr.einkauf td:nth-child(2) { color: var(--rot); }
+.tagesabrechnung-tabelle tr.verkauf td:nth-child(2) { color: var(--gruen); }
+.tagesabrechnung-tabelle tr.leer td { color: #b3a794; }
+.tagesabrechnung-tabelle small { color: #8a7a68; }
+.tagesabrechnung-summen > div { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.85rem; padding: 0.15rem 0; }
+.tagesabrechnung-summen b { font-family: var(--schrift-zahl); }
+.tagesabrechnung-summen .ergebnis { font-weight: 700; font-size: 0.95rem; }
+.tagesabrechnung-summen b.positiv { color: var(--gruen); }
+.tagesabrechnung-summen b.negativ { color: var(--rot); }
+.tagesabrechnung-summen hr { border: none; border-top: 1px solid #ead8bd; margin: 0.35rem 0; }
+.tagesabrechnung-hinweis { font-size: 0.78rem; color: var(--braun); margin: 0.3rem 0 0; }
+
+/* Dashboard: Wochenanalyse */
+.wochenanalyse { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 2px dashed #ead8bd; }
+.wochenanalyse .raster-4, .wochenanalyse .raster-2 { margin-bottom: 1rem; }
+.erkenntnisse { background: #fff6e0; border: 2px solid var(--gold); border-radius: 16px; padding: 0.8rem 1.1rem; margin-bottom: 1rem; }
+.erkenntnisse-titel { font-family: var(--schrift-titel); font-weight: 700; color: var(--braun); margin: 0 0 0.3rem; }
+.erkenntnisse ul { margin: 0; padding-left: 1.2rem; font-size: 0.88rem; color: var(--tinte); line-height: 1.5; }
+
+/* Gefuehrte Tour */
+.tour { position: fixed; inset: 0; z-index: 100; }
+.tour-sperre { position: absolute; inset: 0; }
+.tour-fokus { position: fixed; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(43, 33, 24, 0.55); border: 3px solid var(--gold); pointer-events: none; transition: all 0.2s ease; }
+.tour-blase { position: fixed; width: min(23rem, calc(100vw - 24px)); background: #fff; border: 2px solid var(--gold); border-radius: 16px; padding: 0.9rem 1rem; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25); }
+.tour-schritt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.4px; color: #8a7a68; font-weight: 700; margin: 0 0 0.2rem; }
+.tour-titel { font-family: var(--schrift-titel); font-weight: 800; font-size: 1.1rem; color: var(--tinte); margin: 0 0 0.35rem; }
+.tour-text { font-size: 0.9rem; color: #4a3b2c; line-height: 1.5; margin: 0 0 0.8rem; }
+.tour-knoepfe { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
+.st-button.primaer { background: var(--gold); border-color: var(--gold); color: var(--tinte); font-weight: 700; }
+.st-button.primaer:hover:not(:disabled) { color: var(--tinte); filter: brightness(1.05); }
