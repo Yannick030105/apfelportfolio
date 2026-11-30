@@ -14,11 +14,11 @@ Der Obstbauer liefert dir jeden Tag automatisch eine feste Menge Äpfel zu einem
 
 ## 🏫 | Das Schulessen – dein fester Abnehmer
 
-Das Schulessen kauft dir jeden Tag automatisch eine feste Menge Äpfel zu einem festen Preis ab. Diese Einnahme ist planbar und wiederholt sich jeden Tag.
+Die Schule kauft dir jeden Tag automatisch eine feste Menge Äpfel zu einem festen Preis ab. Diese Einnahme ist planbar und wiederholt sich jeden Tag.
 
 > Beispiel: 80 Äpfel täglich zu 0,40 €/Stück gehen automatisch ans Schulessen.
 
-## 🥐 | Die Bäckerei – schwankender Bedarf
+## 🥐 | Die Bäckerei – sich verändernder Bedarf
 
 Die Bäckerei bestellt jeden Tag eine unterschiedliche Menge Äpfel – wie ein Würfelwurf. Der Preis ändert sich ebenfalls täglich. Die Bäckerei wird immer vollständig beliefert, das kannst du nicht einstellen.
 
@@ -28,23 +28,23 @@ Die Bäckerei bestellt jeden Tag eine unterschiedliche Menge Äpfel – wie ein 
 
 Reicht dein Bestand nicht aus, kannst du beim Importeur zukaufen. Das geht aber nur von Montag bis Mittwoch, und es gibt eine tägliche Obergrenze. Der Preis schwankt täglich.
 
-> Beispiel: Am Donnerstag ist der Importeur nicht mehr verfügbar – plane deinen Zukauf rechtzeitig.
+> Beispiel: Ab Donnerstag ist der Importeur nicht mehr verfügbar – plane deinen Zukauf rechtzeitig.
 
 ## 🧺 | Der Wochenmarkt – flexibler Zukauf
 
-Der Wochenmarkt ist jeden Tag geöffnet, hat aber eine tägliche Obergrenze. Auch hier schwankt der Preis von Tag zu Tag – manchmal günstig, manchmal teuer.
+Der Wochenmarkt ist jeden Tag geöffnet, hat aber eine tägliche Obergrenze. Auch hier schwankt der Preis von Tag zu Tag – manchmal günstig, manchmal teuer. Am Freitag wird eine Fehlmenge automatisch am Wochenmarkt ausgeglichen.
 
 > Beispiel: Du deckst eine kurzfristige Lücke, indem du 20 Äpfel am Wochenmarkt zukaufst.
 
 ## 🍹 | Die Mosterei – dein Ventil am Freitag
 
-Am Freitag gleicht das Spiel automatisch aus: Ein übrig gebliebener Bestand wird an die Mosterei verkauft, eine Fehlmenge wird automatisch am Wochenmarkt zugekauft. Das musst du nicht mehr manuell einstellen.
+Am Freitag gleicht das Spiel automatisch aus: Ein übrig gebliebener Bestand wird an die Mosterei verkauft, eine Fehlmenge wird automatisch am Wochenmarkt zugekauft. Das musst du nicht mehr manuell einstellen. Der Preis der Mosterei ist dabei flexibel und steht vorher nicht fest. Sinn des Spiels ist es, das Risiko dieser Unsicherheit zu minimieren, um möglichst viel Gewinn zu erwirtschaften.
 
 > Beispiel: Bleiben am Freitag 12 Äpfel übrig, verkauft das Spiel sie automatisch an die Mosterei.
 
-## ⚖️ | Der Bilanzkreis – Angebot und Bedarf im Gleichgewicht
+## ⚖️ | Das Portfolio – Angebot und Bedarf im Gleichgewicht
 
-Jeden Tag wird geprüft, ob du mehr Äpfel hast als gebraucht (Überschuss, „Long“) oder weniger als gebraucht (Fehlmenge, „Short“). Diese Differenz nennt man Bilanzkreissaldo.
+Jeden Tag wird geprüft, ob du mehr Äpfel hast als gebraucht (Überschuss, „Long“) oder weniger als gebraucht (Fehlmenge, „Short“). Diese Differenz nennt man Portfoliosaldo.
 
 > Beispiel: +10 bedeutet 10 Äpfel Überschuss, −5 bedeutet 5 Äpfel Fehlmenge an diesem Tag.
 

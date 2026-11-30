@@ -57,6 +57,11 @@ Stand: Phase 6 abgeschlossen, Unterordner aufgelöst (Web-Version in der Repo-Wu
 | `src/apfelportfolio/version.py` (leer) | `src/version.ts` (aus `package.json`) | **erledigt (Phase 1)** |
 | `config/config.json` | `config/config.json` (Kopie, eingebaute Standardwerte) | kopiert (Phase 1), Laden in Phase 5 |
 | – | `tools/referenz_erzeugen.py`, `tests/referenz/*.json` | **erledigt (Phase 0)** |
+| – (neu: Tagesdetails, Preisstufen, Wochenanalyse) | `src/dashboard/wochenanalyse.ts`, Test `tests/wochenanalyse.test.ts` | **neu (Abweichung 41)** |
+| – (neu: Tageskacheln mit Detailabrechnung) | `src/ui/components/Wochenansicht.tsx` | **neu (Abweichung 45)** |
+| – (neu: Spielerprofil in der Kopfzeile) | `src/ui/components/Spielerprofil.tsx`, Avatar `src/ui/components/avatar.tsx` | **neu (Abweichung 44)** |
+| – (neu: geführte Tour auf der Spielseite) | `src/ui/components/Tour.tsx` | **neu (Abweichung 46)** |
+| – (neu: Diagramme der Wochenanalyse) | `src/ui/charts/woche.ts` | **neu (Abweichung 47)** |
 
 ---
 
@@ -655,6 +660,77 @@ Bis Phase 6 kein abweichendes Spielverhalten; seit 3m die vom Projektteam entsch
       er ausgewählt ist. Wie im Original kennt das Spiel ihn erst nach der ersten gespeicherten
       Woche dauerhaft.
     - Ohne Händler im Spielordner erscheint ein Hinweis statt einer leeren Fläche.
+39. **Tutorial-Texte überarbeitet (Rückmeldung des Projektteams, `docs/dev_notes.md`):** Alle
+    Texte der Schrittkarte mittig (auch Beispielkasten und Browser-Hinweis). Schritt 3 „Die Schule
+    kauft …“; Schritt 4 Titel „… – sich verändernder Bedarf“; Schritt 5 Beispiel „Ab Donnerstag
+    …“; Schritt 6 ergänzt „Am Freitag wird eine Fehlmenge automatisch am Wochenmarkt
+    ausgeglichen.“; Schritt 7 ergänzt, dass der Mosterei-Preis flexibel ist (im Spiel 0,8 ×
+    Wochenmarktpreis) und Sinn des Spiels ist, das Risiko dieser Unsicherheit zu minimieren;
+    Schritt 8 „Das Portfolio – …“ und „Portfoliosaldo“ statt „Bilanzkreissaldo“. Alle Änderungen
+    mit Originaltext in `tests/daten/tutorial_abweichungen.json`; Einträge werden jetzt über den
+    Originaltitel zugeordnet, damit in Schritt 8 Titel und Text geändert werden können
+    (`tests/tutorial.test.ts`, `tools/texte_exportieren.py`). Spiellogik unverändert.
+40. **Wiki überarbeitet, Kapitel „Bilanzkreis“ aufgelöst (Rückmeldung des Projektteams,
+    `docs/dev_notes.md`):** Neue Energiebeispiele bei Fehlmenge, Überschuss und Diversifikation;
+    „Beschaffung“ = kaufen *oder verkaufen*; Kapitel Portfolio neu formuliert (Intro, Definition
+    „Die Gesamtheit aller Beschaffungs- und Absatzentscheidungen in einer definierten Zeit nach
+    definierter Strategie.“, Obst- und Energiebeispiel). „Bilanzkreissaldo“ wird als
+    „Portfoliosaldo“ und „Freitags-Ausgleich“ unverändert ins Kapitel Portfolio verschoben; der
+    Begriff „Bilanzkreis“ und das Kapitel entfallen (der Bilanzkreis wird beim Portfoliosaldo
+    als Begriff der Energiewirtschaft erwähnt). Jetzt 5 Kapitel, 19 Begriffe. Diagramme im
+    Kapitel Portfolio: Ring „Beschaffung“ (wie bisher, Legende jetzt unten), neuer Ring „Absatz“
+    (Schulessen 60 %, Bäckerei 30 %, Mosterei 10 % – reine Beispielwerte), darunter die
+    Saldo-Balken (Achse „Portfoliosaldo (Stück)“). Alle Änderungen mit Originalinhalt in
+    `tests/daten/wiki_abweichungen.json`; `tests/wiki.test.ts` und `tools/texte_exportieren.py`
+    wenden sie der Reihe nach auf den unveränderten Abzug `tests/daten/wiki_kapitel.json` an.
+    Nicht geändert: `translations.ts` („Bilanzkreisabweichung“, „Level 4 - Bilanzkreis“).
+41. **Auswertung gespielter Tage (neu, `src/dashboard/wochenanalyse.ts`):** Grundlage für die
+    neue Wochenübersicht, die Preisinfo und die Wochenanalyse. Keine eigene Spiellogik: Jeder Tag
+    wird aus dem Spielstand (Würfe, Zustimmung, Regelwerk, Tagesabrechnung) über die Level-Klassen
+    rekonstruiert. Abgeleitet werden nur Anzeigewerte, die die Tagesabrechnung nicht direkt
+    enthält: Obstbauer-Menge nach Ereignis und der automatische Freitags-Zukauf am Wochenmarkt
+    (Freitag: Zukauf = Saldo + Schulessen + Bäckerei + Mosterei). `tests/wochenanalyse.test.ts`
+    prüft für alle 600 Referenzwochen, dass Menge × Preis exakt die gespeicherten Einkaufskosten
+    und Erlöse ergibt. Preisstufen = `erzeuge_tagesmarkt(w1)` für jeden möglichen Würfelwert.
+    Aus `spiellog.csv` migrierte Wochen haben keine Tagesdaten und erscheinen nicht.
+42. **„Spiel starten“ springt direkt ins Level (Entscheidung des Projektteams):** Der Start-Bereich
+    der Startseite hat ein Auswahlfeld „Level“ (aus der Level-Registry, Standard Level 1, bleibt
+    für die Sitzung gemerkt). „▶ Spiel starten“ und der Doppelklick auf eine Händler-Karte öffnen
+    das gewählte Level. Erfolgsmeldung und Ballons nach dem Start entfallen (ersetzt Abweichung 35
+    für die Startseite).
+43. **Regler springen auf 0 (Entscheidung des Projektteams):** Nach einem erfolgreichen „Handel
+    abschließen“ und nach „Neue Woche starten“ stehen alle Regler wieder auf 0 (Original: Wert
+    blieb erhalten, solange sich die Grenzen nicht änderten). Nach einem abgelehnten Handel bleiben
+    die Werte stehen, damit man korrigieren kann. `WidgetZustand.alle_zuruecksetzen()`.
+44. **Spielerprofil in der Kopfzeile (Entscheidung des Projektteams):** Rechts oben Avatar und Name
+    des aktiven Händlers; ein Klick öffnet eine Kachel mit Level, bestem Ergebnis, letztem Gewinn,
+    letztem Rang, Wochen und allen Achievements (wie auf den Händler-Karten) sowie Knöpfen „Zum
+    Dashboard“ und „Händler wechseln“. Ohne Händler: „Kein Händler gewählt“ (führt zur Startseite).
+45. **Spielseite: „Ich kaufe ein“ / „Ich verkaufe“ und neue Wochenübersicht (Entscheidung des
+    Projektteams):** Statt „Marktübersicht“ und „Bedarf & Fixversorgung“ zwei einheitliche Kästen
+    mit den Spalten Partner – Menge – Preis – Trend (Einkauf: Obstbauer, Importeur, Wochenmarkt;
+    Verkauf: Schulessen, Bäckerei, Mosterei), in Level 1 und 2 gleich beschriftet (Level 2 zeigt
+    die Werte nach dem Ereignis; Ereigniskarte und Wetterkarte stehen darüber). Mengen zeigen die
+    automatische Menge bzw. die heutige Höchstmenge. Fixpreise werden aus dem Regelwerk des Levels
+    angezeigt (vorher aus dem Sitzungs-Regelwerk; unterscheidet sich nur nach einer Regelwerk-
+    Änderung während einer laufenden Woche). Ein Klick auf den Trend klappt die Preisinfo auf:
+    alle möglichen Preise (heutige Stufe markiert), Preislage günstig–teuer, Preise dieser Woche,
+    Ereignis-Änderung und die Rechenregel (ein Tageswürfel für alle Marktpreise). Der Trendpfeil
+    rechnet wie bisher gegen die Preishistorie. Wochenübersicht: Kacheln mit Gewinn, Saldo,
+    Einkauf und Verkauf (Menge × Preis, Freitags-Ausgleich mit *); Klick öffnet darunter die
+    ausführliche Tagesabrechnung (alle Partner, Preise, Beträge, Portfoliostand vorher/danach,
+    Preisstufe).
+46. **Geführte Tour (Entscheidung des Projektteams):** Knopf „🎓 Tutorial“ neben „Neue Woche
+    starten“ hebt nacheinander Stand, (Level 2: Ereignis,) Einkauf, Verkauf, Preisinfo,
+    Handelskonsole, „Handel abschließen“ und Wochenübersicht hervor. Nur während einer laufenden
+    Woche.
+47. **Dashboard: Wochenanalyse (Entscheidung des Projektteams):** Unter den bisherigen Inhalten
+    „🔎 Wochenanalyse“ für das gewählte Level: Auswahl einer eigenen Woche (neueste zuerst, auch
+    laufende), Kennzahlen (Ergebnis, Einkaufskosten, Erlöse, Ø Zukaufpreis), automatisch erzeugte
+    Hinweise (Zukaufpreis vs. günstigster verfügbarer Preis der Woche, Freitags-Ausgleich,
+    Mosterei-Verkäufe, bester/schwächster Tag, Spanne der Preisstufen), Diagramme „Preise und
+    Zukauf je Tag“ und „Tagesergebnis und Portfoliostand“ sowie die Wochenübersicht aus
+    Abweichung 45. Nur Wochen des aktiven Händlers.
 
 ---
 

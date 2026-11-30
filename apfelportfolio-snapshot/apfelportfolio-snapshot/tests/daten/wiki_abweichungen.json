@@ -1,0 +1,131 @@
+{
+ "hinweis": "Vom Projektteam genehmigte Änderungen am Wiki gegenüber dem Original (tests/daten/wiki_kapitel.json bleibt der unveränderte Abzug). Die Einträge werden der Reihe nach angewendet: 'feld' ändert ein Feld eines Kapitels oder (mit 'begriff', aktueller Name) eines Begriffs; 'begriff_verschieben' setzt einen Begriff an 'position' (ab 0) in ein anderes Kapitel; 'begriff_entfernen' und 'kapitel_entfernen' (Kapitel muss dann leer sein) enthalten den Originalinhalt. Wird von tools/texte_exportieren.py beim Schreiben von wiki.md und von tests/wiki.test.ts angewendet; siehe MIGRATION_NOTES.",
+ "aenderungen": [
+  {
+   "art": "feld",
+   "kapitel": "obsthandel",
+   "begriff": "Fehlmenge",
+   "feld": "energie",
+   "alt": "Ein Netzbetreiber hat weniger Energie eingekauft, als seine Kunden verbrauchen – die Fehlmenge muss kurzfristig beschafft werden.",
+   "neu": "Ein Energieversorger hat weniger Strom eingekauft, als seine Kunden verbrauchen – die Fehlmenge muss kurzfristig am Spotmarkt beschafft werden.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "feld",
+   "kapitel": "obsthandel",
+   "begriff": "Überschuss",
+   "feld": "energie",
+   "alt": "Zu viel eingekaufte Energie, die am Regelenergiemarkt wieder abgegeben werden muss.",
+   "neu": "Ein Energieversorger verkauft am Spotmarkt überschüssigen Strom, weil die Nachfrage niedriger ist als geplant.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "feld",
+   "kapitel": "energiehandel",
+   "begriff": "Beschaffung",
+   "feld": "definition",
+   "alt": "Der Prozess, benötigte Mengen rechtzeitig am Markt einzukaufen.",
+   "neu": "Der Prozess, benötigte Mengen rechtzeitig am Markt zu kaufen oder zu verkaufen.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "feld",
+   "kapitel": "portfolio",
+   "feld": "intro",
+   "alt": "Die Gesamtheit aller Beschaffungs- und Absatzentscheidungen über die Zeit.",
+   "neu": "Alles, was du einkaufst und verkaufst, im Blick – und was am Ende der Woche ausgeglichen wird.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "feld",
+   "kapitel": "portfolio",
+   "begriff": "Portfolio",
+   "feld": "definition",
+   "alt": "Die Summe aller Verträge, Käufe und Verkäufe, die ein Akteur über einen Zeitraum hält.",
+   "neu": "Die Gesamtheit aller Beschaffungs- und Absatzentscheidungen in einer definierten Zeit nach definierter Strategie.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "feld",
+   "kapitel": "portfolio",
+   "begriff": "Portfolio",
+   "feld": "obst",
+   "alt": "Alle deine Käufe (Obstbauer, Importeur, Wochenmarkt) und Verkäufe (Schulessen, Bäckerei) einer Woche zusammen.",
+   "neu": "Alle deine Käufe (Obstbauer, Importeur, Wochenmarkt) und Verkäufe (Schulessen, Bäckerei, Mosterei) in einer Woche.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "feld",
+   "kapitel": "portfolio",
+   "begriff": "Portfolio",
+   "feld": "energie",
+   "alt": "Alle Lieferverträge, Spotmarkt-Geschäfte und Absicherungen eines Energiehändlers.",
+   "neu": "Das Portfolio eines Energieversorgers umfasst alle Lieferverträge mit seinen Kunden und alle Handelsgeschäfte, mit denen er die benötigten Mengen an den Strommärkten kauft oder verkauft.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "feld",
+   "kapitel": "portfolio",
+   "begriff": "Diversifikation",
+   "feld": "energie",
+   "alt": "Ein Versorger bezieht Energie aus mehreren Kraftwerken und Marktsegmenten statt nur aus einer Quelle.",
+   "neu": "Ein Versorger hat mehrere Handelspartner und gegebenenfalls eigene Kraftwerke, statt die Energie nur aus einer Quelle zu beziehen.",
+   "grund": "Textänderung laut Rückmeldung des Projektteams (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "begriff_verschieben",
+   "von": "bilanzkreis",
+   "name": "Bilanzkreissaldo",
+   "nach": "portfolio",
+   "position": 2,
+   "grund": "Kapitel „Bilanzkreis“ aufgelöst und im Kapitel „Portfolio“ beschrieben (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "feld",
+   "kapitel": "portfolio",
+   "begriff": "Bilanzkreissaldo",
+   "feld": "name",
+   "alt": "Bilanzkreissaldo",
+   "neu": "Portfoliosaldo",
+   "grund": "Kapitel „Bilanzkreis“ aufgelöst und im Kapitel „Portfolio“ beschrieben (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "feld",
+   "kapitel": "portfolio",
+   "begriff": "Portfoliosaldo",
+   "feld": "energie",
+   "alt": "Ein Versorger hat mehr Energie eingekauft als seine Kunden verbraucht haben – ein positiver Bilanzkreissaldo.",
+   "neu": "Ein Versorger hat mehr Energie eingekauft, als seine Kunden verbraucht haben – ein positiver Saldo. In der Energiewirtschaft wird dieser Saldo im sogenannten Bilanzkreis abgerechnet.",
+   "grund": "Kapitel „Bilanzkreis“ aufgelöst und im Kapitel „Portfolio“ beschrieben (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "begriff_verschieben",
+   "von": "bilanzkreis",
+   "name": "Freitags-Ausgleich",
+   "nach": "portfolio",
+   "position": 3,
+   "grund": "Kapitel „Bilanzkreis“ aufgelöst und im Kapitel „Portfolio“ beschrieben (docs/dev_notes.md, Wiki)."
+  },
+  {
+   "art": "begriff_entfernen",
+   "kapitel": "bilanzkreis",
+   "begriff": {
+    "name": "Bilanzkreis",
+    "definition": "Eine buchhalterische Einheit, in der Zukauf und Bedarf gegenübergestellt und ausgeglichen werden müssen.",
+    "obst": "Dein persönliches Apfelkonto: Was reinkommt und rausgeht, muss am Ende der Woche ausgeglichen sein.",
+    "energie": "Der Bilanzkreis eines Energieversorgers, in dem Einspeisung und Verbrauch stets ausgeglichen sein müssen."
+   },
+   "grund": "Kapitel „Bilanzkreis“ aufgelöst und im Kapitel „Portfolio“ beschrieben (docs/dev_notes.md, Wiki). Der Begriff selbst entfällt; der Bilanzkreis wird beim Portfoliosaldo erwähnt."
+  },
+  {
+   "art": "kapitel_entfernen",
+   "kapitel": "bilanzkreis",
+   "alt": {
+    "icon": "⚖",
+    "titel": "Bilanzkreis",
+    "intro": "Das Ausgleichsprinzip: Was nicht passt, wird am Ende ausgeglichen."
+   },
+   "grund": "Kapitel „Bilanzkreis“ aufgelöst und im Kapitel „Portfolio“ beschrieben (docs/dev_notes.md, Wiki). Das Saldo-Diagramm steht jetzt im Kapitel Portfolio."
+  }
+ ]
+}

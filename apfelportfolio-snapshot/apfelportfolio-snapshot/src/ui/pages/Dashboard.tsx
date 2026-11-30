@@ -11,6 +11,11 @@
  *   - st.selectbox("Level"): Auswahl bleibt, solange die Seite offen ist;
  *     beim Wiederkommen steht sie wieder auf "Level 1".
  *   - Diagramme in zwei Spalten; Achievements in der schmalen rechten Spalte.
+ *
+ * Neu (Entscheidung des Projektteams, MIGRATION_NOTES Abweichung 47):
+ * "🔎 Wochenanalyse" - Auswahl einer eigenen Woche im gewaehlten Level mit
+ * Kennzahlen, Hinweisen, Preis-/Zukauf- und Portfolio-Diagramm sowie der
+ * Wochenuebersicht mit ausfuehrlicher Tagesabrechnung.
  */
 import { useEffect, useMemo, useState } from "preact/hooks";
 import { daten_fuer_level, DASHBOARD_LEVEL, histogramm_klassen, profil } from "../../dashboard/dashboard";
@@ -22,7 +27,11 @@ import {
   hat_genug_daten_fuer_verlauf,
   schlechtestes_ergebnis,
 } from "../../dashboard/kpis";
+import { tagesdetails, wochenanalyse } from "../../dashboard/wochenanalyse";
+import type { Spielstand } from "../../storage/schema";
 import { ergebnisentwicklung_spec, gewinnverteilung_spec, lernkurve_spec } from "../charts/dashboard";
+import { portfolio_spec, preise_und_zukauf_spec } from "../charts/woche";
+import { Wochenansicht } from "../components/Wochenansicht";
 import { KpiKarte } from "../components/allgemein";
 import { Auswahl, Klein, Meldung } from "../components/streamlit";
 import { VegaDiagramm } from "../components/VegaDiagramm";
@@ -76,6 +85,79 @@ function Diagramme({ werte, spieler, level }: { werte: readonly number[]; spiele
   );
 }
 
+function wochen_label(s: Spielstand): string {
+  const d = s.gestartet_am !== null ? new Date(s.gestartet_am) : null;
+  const datum =
+    d !== null && !Number.isNaN(d.getTime())
+      ? `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}, ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} Uhr`
+      : "ohne Datum";
+  const ergebnis = s.tage.reduce((summe, t) => summe + t.abrechnung.erloes - t.abrechnung.einkaufskosten, 0);
+  const status = s.status === "abgeschlossen" ? `${fix(ergebnis, 2)} €` : `läuft (Tag ${s.tage.length}/5, ${fix(ergebnis, 2)} €)`;
+  return `Woche vom ${datum} · ${status}`;
+}
+
+/** Eigene Wochen mit Tagesdaten, neueste zuerst. */
+function eigene_wochen(staende: readonly Spielstand[], spieler: string, level: number): Spielstand[] {
+  return staende
+    .filter((s) => s.spieler === spieler && s.level === level && s.tage.length > 0 && s.regelwerk !== null)
+    .sort((a, b) => ((a.gestartet_am ?? "") < (b.gestartet_am ?? "") ? 1 : (a.gestartet_am ?? "") > (b.gestartet_am ?? "") ? -1 : 0));
+}
+
+function Wochenanalyse({ wochen }: { wochen: readonly Spielstand[] }) {
+  const [auswahl, setAuswahl] = useState<string | null>(null);
+  const stand = wochen.find((w) => w.id === auswahl) ?? wochen[0];
+  const details = useMemo(() => (stand !== undefined ? tagesdetails(stand) : []), [stand]);
+  const analyse = useMemo(() => (stand !== undefined ? wochenanalyse(stand, details) : null), [stand, details]);
+  const preise = useMemo(() => preise_und_zukauf_spec(details), [details]);
+  const portfolio = useMemo(() => portfolio_spec(details), [details]);
+
+  return (
+    <section class="wochenanalyse">
+      <p class="menu-heading">🔎 Wochenanalyse</p>
+      {stand === undefined || analyse === null ? (
+        <Klein>
+          Für dieses Level gibt es noch keine Woche mit gespeicherten Tagesdaten. (Aus dem alten Spiellog übernommene Wochen enthalten keine
+          Tagesdaten.)
+        </Klein>
+      ) : (
+        <>
+          <Auswahl beschriftung="Woche" optionen={wochen.map((w) => w.id)} wert={stand.id} anzeige={(id) => wochen_label(wochen.find((w) => w.id === id) as Spielstand)} onChange={setAuswahl} />
+          <div class="raster raster-4">
+            <KpiKarte label="Ergebnis" wert={`${fix(analyse.ergebnis, 2)} €`} />
+            <KpiKarte label="Einkaufskosten" wert={`${fix(analyse.einkaufskosten, 2)} €`} />
+            <KpiKarte label="Erlöse" wert={`${fix(analyse.erloes, 2)} €`} />
+            <KpiKarte label="Ø Zukaufpreis" wert={analyse.zukauf_preis !== null ? `${fix(analyse.zukauf_preis, 2)} €` : "–"} />
+          </div>
+          {analyse.erkenntnisse.length > 0 ? (
+            <div class="erkenntnisse">
+              <p class="erkenntnisse-titel">💡 Was diese Woche auffällt</p>
+              <ul>
+                {analyse.erkenntnisse.map((e) => (
+                  <li key={e}>{e}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          <div class="raster raster-2">
+            <div>
+              <VegaDiagramm key={`p-${stand.id}`} spec={preise} beschreibung="Preise und Zukaufmengen je Tag der gewählten Woche" />
+            </div>
+            <div>
+              <VegaDiagramm key={`s-${stand.id}`} spec={portfolio} beschreibung="Tagesergebnis und Portfoliostand je Tag der gewählten Woche" />
+            </div>
+          </div>
+          <Wochenansicht
+            key={stand.id}
+            details={details}
+            titel="📅 Tage der Woche – Kachel anklicken für die ausführliche Abrechnung"
+            preisstufe_spanne={stand.regelwerk !== null ? [stand.regelwerk.baeckerei_preis_min, stand.regelwerk.baeckerei_preis_max] : undefined}
+          />
+        </>
+      )}
+    </section>
+  );
+}
+
 export function Dashboard() {
   const z = useSpielzustand();
   const [level_auswahl, setLevel] = useState<number>(DASHBOARD_LEVEL[0] as number);
@@ -125,8 +207,12 @@ export function Dashboard() {
         onChange={setLevel}
       />
       {df.length === 0 ? (
-        <Meldung art="info">Noch keine Durchläufe für dieses Level. Spiel zuerst eine Runde.</Meldung>
+        <>
+          <Meldung art="info">Noch keine Durchläufe für dieses Level. Spiel zuerst eine Runde.</Meldung>
+          <Wochenanalyse key={level_auswahl} wochen={eigene_wochen(z.spielstaende, spieler, level_auswahl)} />
+        </>
       ) : (
+        <>
         <div class="raster raster-haupt-seite">
           <div>
             <div class="raster raster-4">
@@ -150,6 +236,8 @@ export function Dashboard() {
             ))}
           </div>
         </div>
+        <Wochenanalyse key={level_auswahl} wochen={eigene_wochen(z.spielstaende, spieler, level_auswahl)} />
+        </>
       )}
     </div>
   );

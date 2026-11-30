@@ -16,6 +16,17 @@
 - Startseite neu gestaltet: Händler-Karten sind selbst klickbar (Doppelklick startet sofort),
   „Weiter spielen“ entfällt; neues Panel „Neuen Händler gründen“ mit Namensprüfung beim
   Tippen, Avatar-Vorschau und Schrittanzeige; Start-Bereich mit dem ausgewählten Händler.
+- Tutorial: Texte mittig, Formulierungen in den Schritten 3–8 überarbeitet (u. a. „Das Portfolio“
+  statt „Der Bilanzkreis“, flexibler Mosterei-Preis, Freitags-Ausgleich am Wochenmarkt).
+- Wiki: Kapitel „Bilanzkreis“ im Kapitel „Portfolio“ aufgegangen (Portfoliosaldo, Freitags-Ausgleich),
+  Portfolio neu formuliert, neue Energiebeispiele; zusätzliches Diagramm „Absatz“.
+- Startseite: Auswahlfeld „Level“; „Spiel starten“ springt direkt ins Level (keine Ballons mehr).
+- Kopfzeile: Spielerprofil mit Avatar und Name, Klick zeigt Kennzahlen und Achievements.
+- Spielseite (Level 1 und 2 gleich): Kästen „Ich kaufe ein“ / „Ich verkaufe“ mit Partner – Menge –
+  Preis – Trend; aufklappbare Preisinfo (mögliche Preise, Preislage, Wochenverlauf); Regler springen
+  nach „Handel abschließen“ auf 0; Knopf „🎓 Tutorial“ mit geführter Tour; Wochenübersicht mit
+  Mengen × Preisen und ausführlicher Tagesabrechnung per Klick.
+- Dashboard: Wochenanalyse mit Wochenauswahl, Kennzahlen, Hinweisen, zwei Diagrammen und Tagesdetails.
 
 ### Hinzugefügt
 - Phase 0: Referenzdaten aus dem Python-Spiel (`tests/referenz/`) und Generator

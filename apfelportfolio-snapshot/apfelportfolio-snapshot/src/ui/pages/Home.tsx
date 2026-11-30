@@ -14,62 +14,26 @@
  *     der Knopf ist sichtbar und erst bei gueltigem Namen aktiv; Enter gruendet.
  *     Danach wird das Feld geleert und der neue Haendler erscheint als Karte.
  *
+ * Seit Abweichung 42 (Entscheidung des Projektteams): Der Start-Bereich hat ein
+ * Auswahlfeld fuer das Level; "Spiel starten" (und der Doppelklick auf eine
+ * Karte) springt direkt in dieses Level. Keine Erfolgsmeldung und keine Ballons
+ * mehr.
+ *
  * Unveraendert: Log bei jedem Aufruf neu lesen (repo.alle_laden()), Pruefregeln
- * und Meldungstexte, Erfolgsmeldung + Ballons nach "Spiel starten" nur bis zur
- * naechsten Eingabe.
+ * und Meldungstexte.
  */
 import { useEffect, useState } from "preact/hooks";
+import { LEVEL_REGISTRY, type LevelId } from "../../levels/registry";
 import { spieler_kennzahlen, type SpielerKennzahlen } from "../../dashboard/spielerKennzahlen";
 import { pythonStrip } from "../../domain/pythonString";
 import { get_existing_players, validate_new_player_name } from "../../storage/spieler";
-import { Ballons } from "../components/allgemein";
-import { Knopf, Meldung } from "../components/streamlit";
+import { Avatar } from "../components/avatar";
+import { Auswahl, Knopf } from "../components/streamlit";
+import { useNavigation } from "../navigation";
 import { fix } from "../format";
 import { useSpielzustand } from "../zustandKontext";
 
 const MAX_NAMENSLAENGE = 30; // wie validate_new_player_name
-
-/** Warme Avatarfarben passend zur Handelstisch-Optik (Hintergrund, Rand, Schrift). */
-const AVATAR_FARBEN: readonly [string, string, string][] = [
-  ["#fde3c8", "#e8a33d", "#8a4a12"],
-  ["#f9d6cf", "#c0392b", "#7a1f15"],
-  ["#dcefe2", "#3f8f5c", "#245536"],
-  ["#f6e7b8", "#c9a227", "#6b5208"],
-  ["#e8dcf3", "#8e6bb8", "#4b2e70"],
-  ["#d6e6f3", "#4f86b5", "#24496b"],
-];
-
-function avatarFarbe(name: string): [string, string, string] {
-  let h = 0;
-  for (const c of name) h = (h * 31 + (c.codePointAt(0) ?? 0)) >>> 0;
-  return AVATAR_FARBEN[h % AVATAR_FARBEN.length] as [string, string, string];
-}
-
-function initiale(name: string): string {
-  const erstes = Array.from(name.trim())[0];
-  return erstes !== undefined ? erstes.toLocaleUpperCase("de-DE") : "";
-}
-
-function Avatar({ name, gross = false }: { name: string; gross?: boolean }) {
-  const text = initiale(name);
-  if (text === "") {
-    return (
-      <div class={gross ? "haendler-avatar gross leer" : "haendler-avatar leer"} aria-hidden="true">
-        🌱
-      </div>
-    );
-  }
-  const [bg, rand, schrift] = avatarFarbe(name);
-  return (
-    <div
-      class={gross ? "haendler-avatar gross" : "haendler-avatar"}
-      style={{ background: bg, borderColor: rand, color: schrift }}
-      aria-hidden="true"
-    >
-      {text}
-    </div>
-  );
-}
 
 function Haendlerkarte({
   name,
@@ -241,12 +205,14 @@ function NeuerHaendler({
 function StartBereich({
   spieler,
   kennzahlen,
-  gestartet,
+  level,
+  setze_level,
   starten,
 }: {
   spieler: string | null;
   kennzahlen: SpielerKennzahlen | null;
-  gestartet: number;
+  level: LevelId;
+  setze_level: (level: LevelId) => void;
   starten: () => void;
 }) {
   const rang_text = kennzahlen?.letzter_rang ? `#${kennzahlen.letzter_rang}` : "–";
@@ -283,38 +249,39 @@ function StartBereich({
         </div>
       ) : null}
 
+      <div class="start-level">
+        <Auswahl
+          beschriftung="Level"
+          optionen={LEVEL_REGISTRY.map((e) => e.id)}
+          wert={level}
+          anzeige={(id) => LEVEL_REGISTRY.find((e) => e.id === id)?.navigationstitel ?? id}
+          onChange={setze_level}
+        />
+      </div>
+
       <Knopf klasse="start-knopf" onClick={starten} disabled={spieler === null}>
         ▶ Spiel starten
       </Knopf>
-
-      {gestartet > 0 && spieler !== null ? (
-        <>
-          <Meldung art="erfolg">Los geht's, {spieler}! Wähle oben dein Level, um zu starten.</Meldung>
-          <Ballons key={gestartet} />
-        </>
-      ) : null}
     </section>
   );
 }
 
 export function Home() {
   const z = useSpielzustand();
+  const navigiere = useNavigation();
   useEffect(() => {
     void z.lade_spielstaende(); // wie repo.alle_laden() bei jedem Aufruf
   }, [z]);
-
-  // Ergebnis von st.button("▶ Spiel starten") in diesem Durchlauf
-  const [gestartet, setGestartet] = useState(0);
 
   const df = z.log_zeilen();
   const vorhandene_spieler = get_existing_players(df);
   const aktueller_spieler = z.spieler;
 
-  const waehle = (name: string) => {
-    setGestartet(0);
-    z.waehle_spieler(name);
+  const waehle = (name: string) => z.waehle_spieler(name);
+  // "Spiel starten": direkt in das gewaehlte Level
+  const starte = () => {
+    if (z.spieler !== null) navigiere(z.start_level);
   };
-  const starte = () => setGestartet((n) => n + 1);
 
   // Frisch gegruendeter Haendler ohne gespielte Woche: als eigene Karte vorne zeigen.
   const neuer_aktiver = aktueller_spieler !== null && !vorhandene_spieler.includes(aktueller_spieler) ? aktueller_spieler : null;
@@ -373,7 +340,8 @@ export function Home() {
           <StartBereich
             spieler={aktueller_spieler}
             kennzahlen={aktueller_spieler !== null ? spieler_kennzahlen(df, aktueller_spieler) : null}
-            gestartet={gestartet}
+            level={z.start_level}
+            setze_level={(l) => z.setze_start_level(l)}
             starten={starte}
           />
         </aside>
